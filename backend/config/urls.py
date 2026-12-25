@@ -2,9 +2,28 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
+from django.http import JsonResponse
+
+def api_home(request):
+    return JsonResponse({
+        "project": "CampusConnect",
+        "status": "running",
+        "message": "Welcome to CampusConnect API",
+        "endpoints": {
+            "register": "/api/auth/register/",
+            "login": "/api/auth/login/",
+            "campuses": "/api/campuses/",
+            "complaints": "/api/complaints/",
+            "hostel": "/api/hostel/",
+            "mess": "/api/mess/",
+            "announcements": "/api/announcements/",
+            "events": "/api/events/"
+        }
+    })
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/", api_home, name="api-home"),
     path("api/", include("apps.accounts.urls")),
     path("api/campuses/", include("apps.campuses.urls")),
     path("api/complaints/", include("apps.complaints.urls")),
